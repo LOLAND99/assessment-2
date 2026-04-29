@@ -1,0 +1,267 @@
+[gd_scene format=3 uid="uid://bv3gum3en5j8a"]
+
+[ext_resource type="Script" uid="uid://bgtg50adq2h0m" path="res://main.gd" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://dv217gyjhp7u8" path="res://ChordBlock.tscn" id="2_r0du0"]
+[ext_resource type="Script" uid="uid://dnpcmox5s7xa7" path="res://Sequencer_manager.gd" id="2_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://cuyd1qv0pn26e" path="res://addons/midi/MidiPlayer.tscn" id="4_cm0pq"]
+[ext_resource type="Script" uid="uid://crgwe4qquhjnr" path="res://AudioManager.gd" id="5_fos0i"]
+[ext_resource type="Script" uid="uid://cw2u3ci1yqa87" path="res://GuitarVisualizer.gd" id="6_3dxm6"]
+
+[node name="Main" type="Control" unique_id=333087415]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -387.0
+offset_top = -284.0
+offset_right = -347.0
+offset_bottom = -244.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_glv2v")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1074568831]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 9.675
+anchor_top = 7.1000004
+anchor_right = 9.675
+anchor_bottom = 7.1000004
+offset_left = -873.0
+offset_top = -469.0
+offset_right = 927.0
+offset_bottom = 431.0
+color = Color(0.21806103, 0.21806103, 0.21806103, 1)
+
+[node name="HeaderBar" type="HBoxContainer" parent="." unique_id=1366400163]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 9.887
+anchor_top = -0.35000002
+anchor_right = 9.887
+anchor_bottom = -0.35000002
+offset_left = -339.48
+offset_top = -27.0
+offset_right = 303.52
+offset_bottom = 13.000001
+
+[node name="PlayButton" type="Button" parent="HeaderBar" unique_id=1302639684]
+layout_mode = 2
+text = "Play"
+
+[node name="StopButton" type="Button" parent="HeaderBar" unique_id=1903610533]
+layout_mode = 2
+text = "Stop"
+
+[node name="BpmLabel" type="Label" parent="HeaderBar" unique_id=826732834]
+layout_mode = 2
+text = "BPM: 120"
+
+[node name="BpmSlider" type="HSlider" parent="HeaderBar" unique_id=1797982884]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+min_value = 60.0
+max_value = 200.0
+value = 100.0
+
+[node name="InstrumentOption" type="OptionButton" parent="HeaderBar" unique_id=417185281]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HeaderBar" unique_id=1687748328]
+layout_mode = 2
+text = "Chord Strummer"
+
+[node name="ChordLibraryPanel" type="VBoxContainer" parent="." unique_id=892545226]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 156.0
+offset_right = 213.0
+offset_bottom = 584.0
+
+[node name="ChordBlock_Am" parent="ChordLibraryPanel" unique_id=277570306 instance=ExtResource("2_r0du0")]
+layout_mode = 2
+
+[node name="ChordBlock_C" parent="ChordLibraryPanel" unique_id=785939528 instance=ExtResource("2_r0du0")]
+layout_mode = 2
+chord_name = "C"
+
+[node name="ChordBlock_F" parent="ChordLibraryPanel" unique_id=1800543451 instance=ExtResource("2_r0du0")]
+layout_mode = 2
+chord_name = "F"
+
+[node name="ChordBlock_E" parent="ChordLibraryPanel" unique_id=1093948677 instance=ExtResource("2_r0du0")]
+layout_mode = 2
+chord_name = "E"
+
+[node name="ChordBlock_G" parent="ChordLibraryPanel" unique_id=1228685246 instance=ExtResource("2_r0du0")]
+layout_mode = 2
+chord_name = "G"
+
+[node name="ChordBlock_D" parent="ChordLibraryPanel" unique_id=1983920361 instance=ExtResource("2_r0du0")]
+layout_mode = 2
+chord_name = "D"
+
+[node name="ChordBlock_Em" parent="ChordLibraryPanel" unique_id=743652051 instance=ExtResource("2_r0du0")]
+layout_mode = 2
+chord_name = "Em"
+
+[node name="ChordBlock_A" parent="ChordLibraryPanel" unique_id=1695413097 instance=ExtResource("2_r0du0")]
+layout_mode = 2
+chord_name = "A"
+
+[node name="SequencerPanel" type="VBoxContainer" parent="." unique_id=684967409]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 48.0
+offset_top = 10.0
+offset_right = 716.0
+offset_bottom = 130.0
+
+[node name="TimelineLabel" type="Label" parent="SequencerPanel" unique_id=1178892117]
+layout_mode = 2
+text = "Timeline"
+
+[node name="TimelineSlots" type="HBoxContainer" parent="SequencerPanel" unique_id=1047151681]
+layout_mode = 2
+
+[node name="Slot0" type="PanelContainer" parent="SequencerPanel/TimelineSlots" unique_id=1817769413]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SequencerPanel/TimelineSlots/Slot0" unique_id=163919024]
+layout_mode = 2
+
+[node name="ChordLabel" type="Label" parent="SequencerPanel/TimelineSlots/Slot0/VBoxContainer" unique_id=972898370]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirectionOption" type="OptionButton" parent="SequencerPanel/TimelineSlots/Slot0/VBoxContainer" unique_id=1559578883]
+layout_mode = 2
+
+[node name="Slot1" type="PanelContainer" parent="SequencerPanel/TimelineSlots" unique_id=1577798879]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SequencerPanel/TimelineSlots/Slot1" unique_id=1889324826]
+layout_mode = 2
+
+[node name="ChordLabel" type="Label" parent="SequencerPanel/TimelineSlots/Slot1/VBoxContainer" unique_id=729505028]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirectionOption" type="OptionButton" parent="SequencerPanel/TimelineSlots/Slot1/VBoxContainer" unique_id=1605945922]
+layout_mode = 2
+
+[node name="Slot2" type="PanelContainer" parent="SequencerPanel/TimelineSlots" unique_id=208389401]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SequencerPanel/TimelineSlots/Slot2" unique_id=1245716310]
+layout_mode = 2
+
+[node name="ChordLabel" type="Label" parent="SequencerPanel/TimelineSlots/Slot2/VBoxContainer" unique_id=1890078745]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirectionOption" type="OptionButton" parent="SequencerPanel/TimelineSlots/Slot2/VBoxContainer" unique_id=1905373712]
+layout_mode = 2
+
+[node name="Slot3" type="PanelContainer" parent="SequencerPanel/TimelineSlots" unique_id=1850287241]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SequencerPanel/TimelineSlots/Slot3" unique_id=669751086]
+layout_mode = 2
+
+[node name="ChordLabel" type="Label" parent="SequencerPanel/TimelineSlots/Slot3/VBoxContainer" unique_id=2126039774]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirectionOption" type="OptionButton" parent="SequencerPanel/TimelineSlots/Slot3/VBoxContainer" unique_id=523004079]
+layout_mode = 2
+
+[node name="Slot4" type="PanelContainer" parent="SequencerPanel/TimelineSlots" unique_id=1858426296]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SequencerPanel/TimelineSlots/Slot4" unique_id=1743644111]
+layout_mode = 2
+
+[node name="ChordLabel" type="Label" parent="SequencerPanel/TimelineSlots/Slot4/VBoxContainer" unique_id=219564250]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirectionOption" type="OptionButton" parent="SequencerPanel/TimelineSlots/Slot4/VBoxContainer" unique_id=1286426509]
+layout_mode = 2
+
+[node name="Slot5" type="PanelContainer" parent="SequencerPanel/TimelineSlots" unique_id=25554546]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SequencerPanel/TimelineSlots/Slot5" unique_id=347614462]
+layout_mode = 2
+
+[node name="ChordLabel" type="Label" parent="SequencerPanel/TimelineSlots/Slot5/VBoxContainer" unique_id=1608501848]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirectionOption" type="OptionButton" parent="SequencerPanel/TimelineSlots/Slot5/VBoxContainer" unique_id=1254766053]
+layout_mode = 2
+
+[node name="Slot6" type="PanelContainer" parent="SequencerPanel/TimelineSlots" unique_id=957677285]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SequencerPanel/TimelineSlots/Slot6" unique_id=1057735213]
+layout_mode = 2
+
+[node name="ChordLabel" type="Label" parent="SequencerPanel/TimelineSlots/Slot6/VBoxContainer" unique_id=23455866]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirectionOption" type="OptionButton" parent="SequencerPanel/TimelineSlots/Slot6/VBoxContainer" unique_id=519631164]
+layout_mode = 2
+
+[node name="Slot7" type="PanelContainer" parent="SequencerPanel/TimelineSlots" unique_id=1355731133]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SequencerPanel/TimelineSlots/Slot7" unique_id=1494038983]
+layout_mode = 2
+
+[node name="ChordLabel" type="Label" parent="SequencerPanel/TimelineSlots/Slot7/VBoxContainer" unique_id=1566641836]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirectionOption" type="OptionButton" parent="SequencerPanel/TimelineSlots/Slot7/VBoxContainer" unique_id=2114199335]
+layout_mode = 2
+
+[node name="SequencerManager" type="Node" parent="." unique_id=1455436567]
+script = ExtResource("2_uu6xs")
+
+[node name="StepTimer" type="Timer" parent="SequencerManager" unique_id=850862702]
+
+[node name="MidiPlayer" parent="." unique_id=1517736546 instance=ExtResource("4_cm0pq")]
+soundfont = "res://addons/midi/Aspirin-Stereo (1).sf2"
+
+[node name="AudioManager" type="Node" parent="." unique_id=1311405941]
+script = ExtResource("5_fos0i")
+
+[node name="GuitarVisualizer" type="Node2D" parent="." unique_id=557759920]
+position = Vector2(318, 250)
+script = ExtResource("6_3dxm6")
+
+[connection signal="pressed" from="HeaderBar/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="HeaderBar/StopButton" to="." method="_on_stop_button_pressed"]
+[connection signal="value_changed" from="HeaderBar/BpmSlider" to="." method="_on_bpm_slider_value_changed"]
+[connection signal="timeout" from="SequencerManager/StepTimer" to="SequencerManager" method="_on_step_timer_timeout"]
