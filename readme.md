@@ -70,7 +70,10 @@ This project demonstrates:
 ---
 
 ## 📁 Project Structure
+
+```text
 Main
+├── Background
 ├── HeaderBar
 ├── ChordLibraryPanel
 ├── SequencerPanel
@@ -78,6 +81,7 @@ Main
 ├── SequencerManager
 ├── MidiPlayer
 └── AudioManager
+```
 
 
 
