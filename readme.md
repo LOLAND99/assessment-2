@@ -1,26 +1,90 @@
-# Godot MIDI Player for Godot Engine 4.x
+# 🎸 Chord Strummer (Godot Project)
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E1E44AWTA)
+## 🎯 Overview
+This project is an interactive digital musical instrument built using Godot Engine.
 
-Software MIDI player library for Godot Engine 4.2 later
+It allows users to create chord progressions, control playback speed, and play them using different instruments. The system simulates guitar strumming and provides visual feedback through a fretboard-style visualizer.
 
-## for Godot Engine 3
+---
 
-[see this repository](https://bitbucket.org/arlez80/godot-midi-player)
+## ✨ Features
 
-## Demo
+- 🎵 Chord sequencing system
+- ⏱ BPM control (speed adjustment)
+- 🔄 Loop playback
+- 🎸 Strumming simulation (Up / Down)
+- 🧱 Per-slot chord editing (click to add/remove)
+- 🎹 Instrument switching (Guitar, Piano, Violin)
+- 🎨 Guitar fretboard visualizer
+- 💡 Real-time interaction and visual feedback
 
-* [download](https://bitbucket.org/arlez80/godot-midi-player-g4/downloads/demo.zip)
-	* This demo can get MIDIInput events. You can play using MIDI keyboards!
-* BGM "failyland_gm.mid" from [IvyMaze]( http://ivymaze.sakura.ne.jp/ )
-* Youtube: [Demo #1](https://www.youtube.com/watch?v=SdrU4uRepVs)
-* Youtube: [Demo #2](https://www.youtube.com/watch?v=nn21P3eI4hs)
-* Youtube: [Demo #3](https://www.youtube.com/watch?v=dAYfFH-Fq2o)
+---
 
-## License
+## 🧠 Computational Elements
 
-MIT License
+This project demonstrates:
 
-## Author
+- A custom **sequencer system** using timers
+- **Pattern-based playback** of chord sequences
+- **MIDI sound generation** using a SoundFont and raw MIDI messages
+- Modular system design:
+  - `AudioManager`
+  - `SequencerManager`
+  - `GuitarVisualizer`
+- Use of **signals and UI interaction**
+- Dynamic state-based system (auto slot filling & deletion)
 
-* @arlez80 あるる / きのもと 結衣 ( Yui Kinomoto )
+---
+
+## 🎨 Aesthetic Elements
+
+- Interactive timeline with visual highlighting
+- Guitar fretboard visualization that updates per chord
+- Strumming effect simulation for more realistic sound
+- Clean UI layout for musical interaction
+
+---
+
+## 🎮 Controls
+
+- Click a chord → add it to the timeline
+- Click a slot → remove the chord
+- ▶ Play → start playback
+- ■ Stop → stop and clear
+- BPM Slider → adjust playback speed
+- Instrument selector → change sound
+
+---
+
+## 🎥 Demo Video
+
+👉 (Paste your YouTube link here)
+
+---
+
+## 🛠 Built With
+
+- Godot Engine 4.x
+- MIDI Player Plugin (SoundFont-based audio)
+
+---
+
+## 📁 Project Structure
+Main
+├── HeaderBar
+├── ChordLibraryPanel
+├── SequencerPanel
+├── GuitarVisualizer
+├── SequencerManager
+├── MidiPlayer
+└── AudioManager
+
+
+
+---
+
+## 👤 Author
+
+Created by AidanLai
+
+Creative Coding 2026 – AI & Data Science Students
