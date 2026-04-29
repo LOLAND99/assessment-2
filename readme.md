@@ -58,7 +58,7 @@ This project demonstrates:
 
 ## 🎥 Demo Video
 
-👉 (Paste your YouTube link here)
+https://youtu.be/KGwB9rEBGb8
 
 ---
 

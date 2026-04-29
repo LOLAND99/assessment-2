@@ -29,10 +29,10 @@ anchor_left = 9.675
 anchor_top = 7.1000004
 anchor_right = 9.675
 anchor_bottom = 7.1000004
-offset_left = -873.0
-offset_top = -469.0
-offset_right = 927.0
-offset_bottom = 431.0
+offset_left = -900.0
+offset_top = -450.0
+offset_right = 900.0
+offset_bottom = 450.0
 color = Color(0.21806103, 0.21806103, 0.21806103, 1)
 
 [node name="HeaderBar" type="HBoxContainer" parent="." unique_id=1366400163]
